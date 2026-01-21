@@ -1,0 +1,51 @@
+Fundamentos Python 
+
+def tabuada(num):
+    for i in range(1, 11):
+        print(f"{num} x {i} = {num * i}")
+
+def contador_vogais(palavra):    
+    vogais = "aeiou"
+    palavra_tratada= palavra.lower().replace(" ", "")
+    contador = sum(1 for letra in palavra_tratada if letra in vogais)
+    print(contador)
+
+def e_palindromo(palavra):
+  palavra_tratada = palavra.lower()
+  print(palavra_tratada == palavra_tratada[::-1])
+
+numeros = [12, 5, 23, 8, 17, 40, 3, 30]
+numeros_atendem_condicao = []
+
+for numero in numeros:
+  if(numero > 15 and numero % 2 == 0):
+      numeros_atendem_condicao.append(numero)
+
+def primos(num):
+  primos = []
+
+  for i in range(2, num):        
+    for j in range(2, i):
+      if i % j == 0:
+        break
+    else:
+      primos.append(i)
+  print(primos)
+
+
+
+Fundamentos de LLM
+
+1 - Corpus texto é diretamente todo conteudo (pdfs,artigos,etc...) utilizado para treinar a llm, é de vital importância o tratamento e limpeza desse conteudo para que possa evitar duplicação de informação, que pode gerar,por exemplo, overfitting nas respostas por conta de muita repetição de padrões, filtrar linguagem informal que poderia gerar respostas inapropriadas para os usuários, após todo o tratamento as informações são tranformadas em tokens (quebram as palavrase tranformam elas em IDS para maior facilidade de aprendizado) e transformados em vetores (embeddings) para que a informações sejam de facil correlação para o transformer.
+
+2 - Os bancos vetoriais são base de dados feitas parar armazenar e indexar os embeddings de acordo com a semântica deles, dessa forma na arquitetura RAG as pesquisas buscam as informações mais proximas do assunto pesquisado (ann) fornecendo melhor contexto e diminuindo alucinação, resultando assim em mais performance na busca com o custo da perda de um pouco de precisão que teriamos em uma base de dados relacional comum.
+
+3 - Para resolver o problema adicionamos a documentação atualizada da APi da empresa, quebramos em chunks e criamos os embeddings dessa informação e adicionamos ela no banco de dados vetorial que por sua vez devolve (recuperação) a informação e o contexto de acordo com a pergunta injeta as informações atualizadas no prompt (contextualização) que será feito a llm que por sua vez devolve as repostas já atualizadas ao usuário (geração).
+
+4 - Primeiro é feito o fine-tuning onde é escrito um prompt e a resposta correta para o mesmo, o modelo verifica padrões ali para aprender e gerar suas respostas (modelo de politica), logo após, o modelo gera algumas respostas para outro prompt e o feedback humano entra na parte do desenvolvedor decidir em formato ranqueado qual foi a melhor resposta, desta forma o modelo de recompensa atribui scores para cada uma das respostas e "aprende" a melhor forma de responder o usuário.
+
+5 - O conceito de CoT prompting divide a tarefa em etapas ao invés de só pedir a resposta para o llm, dessa forma tarefas complexas tem melhores resultados:
+
+prompt: resolva o problema a seguir passo a passo e separe os calculos por etapas
+
+problema: um funcionario recebe 30 reais por hora, ele trabalha 10 horas por dia, 5 dias por semana, por 4 semanas, sobre o valor bruto existe um desconto de 10%, qual é o salário liquido final ?
